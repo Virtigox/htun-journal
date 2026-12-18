@@ -979,7 +979,7 @@ const SWING="cubic-bezier(.45,.05,.25,1)";
 function openPaper(){scene.hidden=true;scene.getAnimations().forEach(a=>a.cancel());document.documentElement.classList.remove("intro");
   paper.inert=false;introDone=true;introBusy=false;update();
   const n=$("edgeNext");if(!n.hidden){n.classList.add("nudge");setTimeout(()=>n.classList.remove("nudge"),3500)}
-  store("htj-seen","1");if(!store("htj-tip"))setTimeout(showTip,700)}
+  if(!store("htj-tip"))setTimeout(showTip,700)}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 let tipT;function showTip(){const t=$("tip");if(matchMedia("(hover:none)").matches)$("tipText").textContent="Use the section tabs or the arrows beside them, or swipe sideways on the page.";t.hidden=false;tipT=setTimeout(hideTip,9000)}
 function hideTip(){clearTimeout(tipT);$("tip").hidden=true;store("htj-tip","1")}
@@ -1147,10 +1147,10 @@ if(start>0){pg("front").hidden=true;pg(ORDER[start]).hidden=false;cur=start}
 update();drawAll();
 const fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
 if("scrollRestoration" in history)history.scrollRestoration="manual";
-if(REDUCE||start>0||store("htj-seen")||!Element.prototype.animate){introDone=true;if(!REDUCE&&start<=0&&!store("htj-tip"))setTimeout(showTip,900)}
+if(REDUCE||start>0||!Element.prototype.animate){introDone=true;if(!REDUCE&&start<=0&&!store("htj-tip"))setTimeout(showTip,900)}
 else{
   document.documentElement.classList.add("intro");paper.inert=true;scene.hidden=false;
-  fontsReady.then(()=>{drawAll();try{buildFold();placePencil();$("unfold").focus({preventScroll:true});autoT=setTimeout(unfold,1300)}catch(err){openPaper()}});
+  fontsReady.then(()=>{drawAll();try{buildFold();placePencil();$("unfold").focus({preventScroll:true})}catch(err){openPaper()}});
 }
 fontsReady.then(drawAll);
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{drawAll();if(introDone)update();if(!introDone&&!introBusy)try{buildFold();placePencil()}catch(e){}},150)});
